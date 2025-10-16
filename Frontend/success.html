@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Successful</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background-color: #e0f7fa;
+    }
+    h1 {
+      color: #00796b;
+    }
+    p {
+      font-size: 18px;
+    }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      background-color: #00796b;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Payment Successful!</h1>
+  <p>Thank you for your purchase. Your payment has been processed successfully.</p>
+  <a href="index.html">Back to Home</a>
+
+  <script>
+    // Replace 'one' with the logged-in username variable from your frontend
+    // const username = one; 
+    const username = localStorage.getItem("username"); // or however you track user
+
+    if (username) {
+      fetch("http://localhost:5000/remove-from-cart", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          console.log("Cart cleared successfully");
+        } else {
+          console.log("Failed to clear cart");
+        }
+      })
+      .catch(err => console.error("Error clearing cart:", err));
+    }
+  </script>
+</body>
+</html>
